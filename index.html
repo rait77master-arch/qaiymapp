@@ -65,7 +65,8 @@ section{padding:80px 0;scroll-margin-top:52px}
 .city.minor circle.dot{fill:#b3261e;stroke-width:2}
 .traveler{fill:var(--sun);stroke:var(--deep);stroke-width:3}
 .mapcap{position:absolute;left:18px;bottom:14px;font:500 15px Oswald;text-transform:uppercase;letter-spacing:.06em;color:var(--deep);background:rgba(247,239,218,.9);padding:4px 10px;border-radius:999px}
-.chap{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.chap{display:flex;flex-direction:column;justify-content:flex-start;padding:28px 0 20px}
+.chap:last-child{min-height:70vh}
 .chap .when{font:700 54px/1 Oswald;color:var(--blue)}
 .chap.dark .when{color:#b3261e}
 .chap h3{font-size:30px;margin:8px 0 12px}
@@ -544,7 +545,7 @@ function setStage(i){if(i===stage)return;const prev=stage;stage=i;
   $('#mapcap').textContent=STOPS[i].when+' · '+QM.places[STOPS[i].city].name;moveTraveler(prev,i);}
 $('#c-semey').classList.add('on');$('#mapcap').textContent=STOPS[0].when+' · Семей';
 const chaps=$$('.chap');
-function onScrollMap(){const mobile=innerWidth<=820;const line=mobile?innerHeight*.78:innerHeight*.55;let best=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<line)best=i;});setStage(best);}
+function onScrollMap(){const mobile=innerWidth<=820;const line=mobile?innerHeight*.7:innerHeight*.4;let best=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<line)best=i;});setStage(best);}
 addEventListener('scroll',onScrollMap,{passive:true});
 
 /* ---------- faces map (тұлғалар) ---------- */

@@ -38,9 +38,9 @@
   btn.innerHTML = '<i>✦</i><span>Сұрақ қою</span>';
 
   const panel = document.createElement('div');
-  panel.className = 'qb-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Қайым туралы ИИ-көмекші');
+  panel.className = 'qb-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Qaiym AI — Қайым туралы ИИ-көмекші');
   panel.innerHTML = `
-    <div class="qb-head"><div><b>Қайым туралы сұра</b><small>ИИ-көмекші · қазақша / по-русски / English</small></div><button class="qb-x" type="button" aria-label="Жабу">×</button></div>
+    <div class="qb-head"><div><b>Qaiym AI</b><small>ИИ-көмекші · қазақша / по-русски / English</small></div><button class="qb-x" type="button" aria-label="Жабу">×</button></div>
     <div class="qb-log" aria-live="polite"></div>
     <form class="qb-form"><textarea rows="1" placeholder="Сұрағыңызды жазыңыз…" maxlength="1000"></textarea><button type="submit" aria-label="Жіберу">➤</button></form>
     <div class="qb-note">ИИ қателесуі мүмкін — маңызды деректерді «Дереккөздер» бөлімінен тексеріңіз.</div>`;
