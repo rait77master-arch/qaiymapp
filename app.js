@@ -451,9 +451,7 @@ const neName=k=>{const p=personById(k);return p?p.short:k;};
 const tot={};C.forEach(c=>Object.entries(c.m).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
 const ranked=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
 $('#cstats').innerHTML=[[C.length,'жазба'],[C.filter(c=>c.code.startsWith('QMH-AK')).length,'мәтін үзіндісі'],[C.reduce((a,c)=>a+c.w,0),'сөз'],[ranked.length,'аталған тұлға']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
-const fmax=ranked.length?ranked[0][1]:1;
-$('#cfreq').innerHTML=ranked.map(([k,v])=>{const p=personById(k);return `<div class="fr${p?'':' ext'}">${p?`<button type="button" data-open="${k}">${esc(p.short)}</button>`:`<span>${esc(k)}</span>`}<div class="bar" style="width:${v/fmax*100}%;--c:${p?GC(p.group):'#c9bfa4'}"></div><i>${v}</i></div>`;}).join('')+
-  '<p style="font-size:12px;color:var(--mute);margin:10px 0 0">Шартты жиілік: пилоттық корпустағы аталу саны. Сирек аталу тұлғаның маңызсыз екенін білдірмейді.</p>';
+$('#cfreq').innerHTML=ranked.map(([k,v])=>{const p=personById(k);return p?`<button type="button" class="fq" data-open="${k}" style="--c:${GC(p.group)}">${esc(p.short)} <b>${v}</b></button>`:`<span class="fq ext">${esc(k)} <b>${v}</b></span>`;}).join('');
 // filter + list
 const CT=['Барлығы',...new Set(C.map(c=>c.type))];let cType='Барлығы';
 function markNE(t,q){
