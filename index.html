@@ -65,6 +65,11 @@ h3.sub{font-size:26px;margin:46px 0 0}
 .ev-lane{fill:rgba(255,255,255,.35)}.ev-lane.alt{fill:rgba(184,150,63,.10)}
 .ev-lname{font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;fill:#6b5a2a}
 .ev-lnote{font:400 11px "Noto Sans",sans-serif;fill:#8a7a52}
+.ev-ring{fill:none;stroke:rgba(255,255,255,.45)}.ev-ring.alt{stroke:rgba(184,150,63,.16)}
+.evboard.ring .ev-dec{font-size:17px}.evboard.ring .ev-lname{font-size:19px!important;letter-spacing:.12em}.evboard.ring .ev-pt:hover circle.d,.evboard.ring .ev-pt:focus-visible circle.d{r:19}.evboard.ring .ev-pt.on circle.d{r:20}
+.evboard.ring{max-width:660px;margin-left:auto;margin-right:auto;border-radius:50%;aspect-ratio:1}
+.ev-hub{fill:#e8d3a2;stroke:#8a7440;stroke-width:2}.ev-kul{stroke:#a88c4f;stroke-width:3;stroke-linecap:round}
+.ev-hy{font:700 46px Oswald,sans-serif;fill:#1c2a2e}.ev-ht{font:700 14px 'Noto Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .ev-life{fill:none;stroke:#1c2a2e;stroke-width:2.2;stroke-dasharray:3 6;stroke-linecap:round;opacity:.45}
 .ev-dec{font:600 11px "Noto Sans",sans-serif;fill:#8a7a52}
 .ev-tick{stroke:rgba(138,116,64,.25);stroke-width:1}
@@ -86,26 +91,6 @@ h3.sub{font-size:26px;margin:46px 0 0}
 .evcard .nv button{width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:var(--sand);font-size:20px;cursor:pointer}
 .evcard .nv button:disabled{opacity:.3;cursor:default}
 .evcard.flash{animation:fadein .3s ease}
-
-/* people cards */
-.psearch{display:flex;align-items:center;gap:14px;margin-top:26px}
-.psearch input{flex:1;max-width:520px;border:1.5px solid rgba(28,42,46,.18);border-radius:999px;padding:12px 18px;font:400 16px "Noto Sans";background:var(--card);color:var(--deep)}
-.psearch span{font-size:13px;color:var(--mute)}
-.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:20px}
-.pc{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--c);box-shadow:0 20px 40px -32px rgba(28,42,46,.55)}
-.pc .hd{display:flex;gap:12px;align-items:center}
-.pc .av{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#d9b56a,#9c7a35);box-shadow:0 0 0 3px var(--c)}
-.pc .av img{width:100%;height:100%;object-fit:cover;filter:sepia(.15)}
-.pc h3{font-size:21px;line-height:1.05}
-.pc .y{font-size:12px;color:var(--mute)}
-.pc .tag{align-self:flex-start;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--deep);font:600 12px "Noto Sans";padding:3px 9px;border-radius:8px}
-.pc p{margin:0;font-size:14px;color:#33413f}
-.pc .ok{font-size:12px;color:var(--mute)}.pc .ok b{color:#2f7d4f}
-.pc .bt{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.pc .bt button{flex:1;border:0;border-radius:12px;padding:10px 8px;font:600 13px "Noto Sans";cursor:pointer;background:var(--deep);color:var(--sand)}
-.pc .bt button.ln{background:none;border:1.5px solid var(--deep);color:var(--deep)}
-.pc mark{background:#f0d27a;border-radius:3px}
-.pempty{grid-column:1/-1;color:var(--mute);background:var(--card);border-radius:16px;padding:18px}
 
 /* graph legend */
 .glegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13px;color:#4d4a3a}
@@ -220,6 +205,7 @@ footer b{font:700 22px Oswald;color:var(--sun);display:block;margin-bottom:6px;t
   .evcard{position:sticky;bottom:10px;z-index:6;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;max-height:46svh;overflow:auto;box-shadow:0 -10px 40px -16px rgba(28,42,46,.45)}
   .evcard>div:nth-child(2){grid-column:1/-1;grid-row:2}.evcard .yr{font-size:28px;min-width:0}.evcard h3{font-size:20px}.evcard p{font-size:14px}.evcard .nv button{width:38px;height:38px}
   .gpanel{grid-template-columns:1fr}
+  .evboard.ring+.evcard{position:static;max-height:none}
   section{padding:56px 0}
 }
 </style>
@@ -243,7 +229,7 @@ footer b{font:700 22px Oswald;color:var(--sun);display:block;margin-bottom:6px;t
 </header>
 
 <nav class="top"><div class="wrap">
-  <a href="#about">Ғалым</a><a href="#events">Оқиғалар картасы</a><a href="#people">Тұлғалар</a><a href="#sky">Байланыс картасы</a><a href="#groups">Топтар</a><a href="#quiz">Тест</a><a href="#sources">Дереккөздер</a>
+  <a href="#about">Ғалым</a><a href="#events">Оқиғалар картасы</a><a href="#sky">Байланыс картасы</a><a href="#groups">Топтар</a><a href="#quiz">Тест</a><a href="#sources">Дереккөздер</a>
 </div></nav>
 
 <section id="about"><div class="wrap">
@@ -262,14 +248,8 @@ footer b{font:700 22px Oswald;color:var(--sun);display:block;margin-bottom:6px;t
   <div class="evcard" id="evCard" aria-live="polite"></div>
 </div></section>
 
-<section id="people"><div class="wrap">
-  <div class="sh"><h2>Тұлғалар</h2><p>Әр карточкада қысқа анықтама, Қайым мұрасындағы қызметі, байланыстары, дереккөзі және «тексерілді» белгісі бар.</p></div>
-  <div class="psearch"><input id="pq" type="search" placeholder="Есім немесе санат бойынша іздеу" aria-label="Тұлғаны іздеу"><span id="pcount"></span></div>
-  <div class="pcards" id="pcards"></div>
-</div></section>
-
 <section id="sky" class="faces"><div class="wrap">
-  <div class="sh"><h2>Байланыс картасы</h2><p>Жүйенің ортасында — Абай, айналасында — ақын шәкірттер, зерттеушілер және мұраны сақтаушылар. Түс — функционалдық топ, сызық түрі — байланыс сипаты. Суретті басыңыз.</p></div>
+  <div class="sh"><h2>Байланыс картасы</h2><p>Әр тұлға туралы толық мәлімет осында: суретті басыңыз. Жүйенің ортасында — Абай, айналасында — ақын шәкірттер, зерттеушілер және мұраны сақтаушылар. Түс — функционалдық топ, сызық түрі — байланыс сипаты.</p></div>
   <div class="glegend" id="glegend"></div>
   <div class="facemap" id="facemap"><svg class="links" id="faceLinks" aria-hidden="true"></svg><span class="fhint">✦ суретті басыңыз</span></div>
 </div></section>
@@ -597,7 +577,37 @@ function evLayout(){
   return {v,W,H,pt:(k)=>[gw+cwid*(LANE[EV[k].place]+.5),top+rh*(k+.5)],
     lanes:QM.lanes.map((l,i)=>({x:gw+i*cwid,y:0,w:cwid,h:H,tx:gw+i*cwid+cwid/2,ty:26,l})),dec:k=>[8,top+rh*(k+.5)+4]};
 }
+const EV_MODE=document.body.dataset.ev||'grid';
+function evDrawRing(){
+  const n=EV.length,C=380,R=[150,222,294],BW=66,a0=-62,span=304;
+  const ang=k=>(a0+span*k/(n-1))*Math.PI/180, pol=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+  evGeo=EV.map((e,k)=>pol(R[LANE[e.place]],ang(k)));
+  evSvg.setAttribute('viewBox','0 0 760 760');
+  let h=`<circle cx="${C}" cy="${C}" r="${R[2]+BW/2+34}" fill="rgba(184,150,63,.08)"/>`;
+  // place rings
+  h+=R.map((r,i)=>`<circle class="ev-ring${i%2?' alt':''}" cx="${C}" cy="${C}" r="${r}" stroke-width="${BW}"/>`).join('');
+  // spokes (уықтар) and years
+  h+=EV.map((e,k)=>{const a=ang(k),[x1,y1]=pol(R[0]-BW/2,a),[x2,y2]=pol(R[2]+BW/2,a),[tx,ty]=pol(R[2]+BW/2+12,a),deg=a*180/Math.PI,flip=deg>90&&deg<270;
+    return `<line class="ev-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text class="ev-dec" x="${tx}" y="${ty}" dominant-baseline="middle" text-anchor="${flip?'end':'start'}" transform="rotate(${flip?deg-180:deg} ${tx} ${ty})">${e.y0}</text>`;}).join('');
+  // ring names in the top gap
+  h+=QM.lanes.map((l,i)=>`<text class="ev-lname" x="${C}" y="${C-R[i]+5}" text-anchor="middle" style="font-size:14px">${l.n}</text>`).join('');
+  // life line
+  let d=`M${evGeo[0][0]} ${evGeo[0][1]}`;
+  for(let k=1;k<n;k++){const r0=R[LANE[EV[k-1].place]],r1=R[LANE[EV[k].place]];
+    if(r0===r1)d+=` A${r1} ${r1} 0 0 1 ${evGeo[k][0]} ${evGeo[k][1]}`;
+    else{const am=(ang(k-1)+ang(k))/2,[cx,cy]=pol((r0+r1)/2,am);d+=` Q${cx} ${cy} ${evGeo[k][0]} ${evGeo[k][1]}`;}}
+  h+=`<path class="ev-life" d="${d}"/>`;
+  // shanyrak centre
+  const rc=R[0]-BW/2-14;
+  h+=`<circle cx="${C}" cy="${C}" r="${rc}" class="ev-hub"/><circle cx="${C}" cy="${C}" r="${rc-10}" fill="none" stroke="#c8a865" stroke-width="2"/>`;
+  [0,1].forEach(j=>[-1,1].forEach(sg=>{const off=sg*(14+j*16);h+=`<line x1="${C+off}" y1="${C-rc+10}" x2="${C+off}" y2="${C+rc-10}" class="ev-kul"/><line y1="${C+off}" x1="${C-rc+10}" y2="${C+off}" x2="${C+rc-10}" class="ev-kul"/>`;}));
+  h+=`<circle cx="${C}" cy="${C}" r="66" fill="#fbf5e6" opacity=".93"/><text id="evHubY" class="ev-hy" x="${C}" y="${C+8}" text-anchor="middle"></text><text id="evHubT" class="ev-ht" x="${C}" y="${C+30}" text-anchor="middle"></text>`;
+  h+=EV.map((e,k)=>{const [x,y]=evGeo[k],c=QM.evTypes[e.type].c;
+    return `<g class="ev-pt" tabindex="0" role="button" data-k="${k}" aria-label="${e.yr}: ${esc(e.title)}"><circle class="h" cx="${x}" cy="${y}" r="27"/><circle class="d" cx="${x}" cy="${y}" r="15" fill="${c}"/></g>`;}).join('');
+  evSvg.innerHTML=h;evMark();
+}
 function evDraw(){
+  if(EV_MODE==='ring'){$('#evBoard').classList.add('ring');return evDrawRing();}
   const G=evLayout();evGeo=EV.map((e,k)=>G.pt(k));
   evSvg.setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
   let h=G.lanes.map((a,i)=>`<rect class="ev-lane${i%2?' alt':''}" x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}"/>`+
@@ -615,7 +625,8 @@ function evDraw(){
     return `<g class="ev-pt" tabindex="0" role="button" data-k="${k}" aria-label="${e.yr}: ${esc(e.title)}"><circle class="h" cx="${x}" cy="${y}" r="21"/><circle class="d" cx="${x}" cy="${y}" r="11" fill="${c}"/></g>`;}).join('');
   evSvg.innerHTML=h;evMark();
 }
-function evMark(){$$('.ev-pt',evSvg).forEach(g=>{const k=+g.dataset.k;g.classList.toggle('on',k===evCur);g.classList.toggle('off',!evOn.has(EV[k].type));});}
+function evMark(){const hy=$('#evHubY');if(hy){const e=EV[evCur];hy.textContent=e.y0;$('#evHubT').textContent=QM.evTypes[e.type].n;$('#evHubT').setAttribute('fill',QM.evTypes[e.type].c);}
+  $$('.ev-pt',evSvg).forEach(g=>{const k=+g.dataset.k;g.classList.toggle('on',k===evCur);g.classList.toggle('off',!evOn.has(EV[k].type));});}
 function evVisible(){return EV.map((e,k)=>k).filter(k=>evOn.has(EV[k].type));}
 function evShow(k,flash=true){evCur=k;const e=EV[k],t=QM.evTypes[e.type],lane=QM.lanes[LANE[e.place]],vis=evVisible(),pos=vis.indexOf(k);
   const c=$('#evCard');c.style.setProperty('--c',t.c);
@@ -634,7 +645,7 @@ $('#evFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(evOn.has(t)&&evOn.size>1)evOn.delete(t);else evOn.add(t);
   $$('#evFilt button').forEach(x=>x.setAttribute('aria-pressed',evOn.has(x.dataset.t)));
   if(!evOn.has(EV[evCur].type))evCur=evVisible()[0];evShow(evCur,false);});
-let evW=innerWidth;addEventListener('resize',()=>{if((evW<=820)!==(innerWidth<=820))evDraw();evW=innerWidth;});
+let evW=innerWidth;addEventListener('resize',()=>{if(EV_MODE!=='ring'&&(evW<=820)!==(innerWidth<=820))evDraw();evW=innerWidth;});
 evDraw();evShow(0,false);
 
 /* ---------- faces map (тұлғалар) ---------- */
@@ -703,28 +714,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&fover.classList.contains('op
 $('#glegend').innerHTML=Object.values(QM.groupInfo).map(g=>`<span><i style="--c:${g.c}"></i>${esc(g.short)}</span>`).join('')+
   [['dir','','тікелей: ұстаз, туыс'],['idea','9 6','идеялық сабақтастық'],['res','2 6','зерттеу, мұраны сақтау']].map(([k,da,t])=>`<span><svg viewBox="0 0 34 8"><line x1="0" y1="4" x2="34" y2="4" stroke="#8a7440" stroke-width="2.4" ${da?`stroke-dasharray="${da}"`:''}/></svg>${t}</span>`).join('');
 
-/* ---------- тұлғалар: іздеу және карточкалар ---------- */
+/* ---------- іздеу: тұлғаның карточкасын ашу ---------- */
 const norm=t=>String(t).toLowerCase().replace(/ё/g,'е');
-const hiText=(t,q)=>{const s=esc(t);if(!q)return s;const i=norm(t).indexOf(q);return i<0?s:esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));};
-function renderPeople(qRaw=''){
-  const q=norm(qRaw.trim());
-  const list=QM.people.filter(p=>!q||norm([p.name,p.short,p.role,(p.tags||[]).join(' '),QM.groups[p.group],...(p.also||[]).map(g=>QM.groups[g])].join(' ')).includes(q));
-  $('#pcount').textContent=q?`${list.length} / ${QM.people.length} тұлға`:`${QM.people.length} тұлға`;
-  $('#pcards').innerHTML=list.length?list.map(p=>{const f=FACE_INFO[p.id]||{},ph=PHOTOS[p.id];
-    return `<article class="pc" style="--c:${GC(p.group)}"><div class="hd"><div class="av">${ph?`<img src="${ph.face}" alt="" loading="lazy">`:''}</div><div><h3>${hiText(p.name,q)}</h3><div class="y">${f.yrs||''}</div></div></div>
-      <span class="tag">${esc(QM.groupInfo[p.group].short)}${(p.also||[]).map(g=>' · '+esc(QM.groupInfo[g].short)).join('')}</span>
-      <p>${hiText(p.role,q)}</p>
-      <div class="ok"><b>✓ тексерілді</b> · ${esc((p.src||'').split(/[.;—]/)[0])}</div>
-      <div class="bt"><button type="button" data-open="${p.id}">Ашу</button><button type="button" class="ln" data-link="${p.id}">Байланысты ашу</button></div></article>`;}).join('')
-    :`<div class="pempty">«${esc(qRaw)}» бойынша тұлға табылмады. Абай, Шәкәрім, Әуезов, Көкбай, Ақылбай, Мағауия, Әріп деп іздеп көріңіз.</div>`;
-}
-renderPeople();
-$('#pq').addEventListener('input',e=>renderPeople(e.target.value));
-$('#hsearch').addEventListener('submit',e=>{e.preventDefault();const v=$('#hq').value;$('#pq').value=v;renderPeople(v);$('#people').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});});
-function showLinks(id){pinned=id;$('#sky').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});highlight(id);}
+function findPerson(q){q=norm(q.trim());if(!q)return null;
+  return QM.people.find(p=>norm(p.short).startsWith(q)||norm(p.name).startsWith(q))||QM.people.find(p=>norm([p.name,p.role,(p.tags||[]).join(' '),QM.groups[p.group]].join(' ')).includes(q));}
+$('#hsearch').addEventListener('submit',e=>{e.preventDefault();const inp=$('#hq'),p=findPerson(inp.value);
+  if(!p){inp.value='';inp.placeholder='Табылмады. Абай, Шәкәрім, Әуезов…';inp.focus();return;}
+  $('#sky').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});pinned=p.id;highlight(p.id);
+  setTimeout(()=>{lastFace=$(`.face[data-id="${p.id}"]`);openFace(p.id);},reduceMotion?0:650);});
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){lastFace=o;openFace(o.dataset.open);return;}
-  const l=e.target.closest('[data-link]');if(l){showLinks(l.dataset.link);return;}
   if(pinned&&!e.target.closest('#facemap')&&!e.target.closest('#fover')){pinned=null;highlight(null);}
 });
 
