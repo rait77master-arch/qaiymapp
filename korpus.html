@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мәтін корпусы · QaiymMap</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5/800.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="korpus">
+<nav class="top"><div class="wrap">
+  <a class="brand" href="/" data-p="index">QaiymMap</a><a href="/oqigalar" data-p="oqigalar">Оқиғалар картасы</a><a href="/baylanys" data-p="baylanys">Байланыс жүйесі</a><a href="/toptar" data-p="toptar">Топтар</a><a href="/korpus" data-p="korpus">Мәтін корпусы</a><a href="/test" data-p="test">Тест</a><a href="/derekkozder" data-p="derekkozder">Дереккөздер</a>
+</div></nav>
+
+<section id="corpus"><div class="wrap">
+  <div class="sh"><h2>Мәтін корпусы</h2><p>Қайым Мұхамедханов еңбектерінен іріктелген пилоттық корпус. Әр үзіндіге бірегей код берілген (еңбек · тарау · үзінді), мәтіндегі тұлға есімдері белгіленген, есімнің нұсқалары бір тұлғаға біріктірілген (мысалы, «Көкпай» → Көкбай). Белгіленген есімді басыңыз.</p></div>
+  <div class="cstats" id="cstats"></div>
+  <div class="cfreq"><h3>Пилоттық жиілік кестесі</h3><div id="cfreq"></div></div>
+  <div class="ctools"><div class="evfilt" id="cfilt"></div><input id="cq" type="search" placeholder="Корпустан іздеу: сөз, есім немесе код" aria-label="Корпустан іздеу"></div>
+  <div class="clist" id="clist"></div>
+</div></section>
+<div class="fover" id="fover" role="dialog" aria-modal="true" aria-label="Тұлға туралы"><div class="fcard" id="fcard"></div></div>
+
+<footer><div class="wrap"><b>QaiymMap</b>Қайым Мұхамедханов мұрасындағы тарихи тұлғалардың цифрлық анықтамалығы · Мырзағазы Мадина, 10-сынып, әдебиет секциясы · Қайым Мұхамедханов атындағы №90 гимназия, Астана</div></footer>
+
+<script src="/app.js"></script>
+<script src="/chatbot.js" defer></script>
+</body>
+</html>
