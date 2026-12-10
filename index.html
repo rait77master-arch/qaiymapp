@@ -54,43 +54,35 @@ section{padding:80px 0;scroll-margin-top:52px}
 .who{font:500 18px Oswald!important;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)!important;margin-top:10px!important}
 h3.sub{font-size:26px;margin:46px 0 0}
 
-/* events map (оқиғалар картасы) */
-.evsec{background:linear-gradient(180deg,#efe3c8,#f3e8cf)}
-.evfilt{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.evfilt button{display:flex;align-items:center;gap:7px;border:1.5px solid rgba(28,42,46,.18);background:var(--card);border-radius:999px;padding:6px 13px;font:600 13px "Noto Sans";color:var(--deep);cursor:pointer}
-.evfilt button i{width:11px;height:11px;border-radius:50%;background:var(--c)}
-.evfilt button[aria-pressed=false]{opacity:.45}
-.evboard{position:relative;margin-top:16px;background:linear-gradient(180deg,#fbf3de,#f1e2bd);border-radius:24px;box-shadow:inset 0 0 0 1px rgba(138,116,64,.25),0 30px 60px -40px rgba(28,42,46,.5);overflow:hidden}
-.evboard svg{display:block;width:100%;height:auto}
-.ev-lane{fill:rgba(255,255,255,.35)}.ev-lane.alt{fill:rgba(184,150,63,.10)}
-.ev-lname{font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;fill:#6b5a2a}
-.ev-lnote{font:400 11px "Noto Sans",sans-serif;fill:#8a7a52}
-.ev-ring{fill:none;stroke:rgba(255,255,255,.45)}.ev-ring.alt{stroke:rgba(184,150,63,.16)}
-.evboard.ring .ev-dec{font-size:17px}.evboard.ring .ev-lname{font-size:19px!important;letter-spacing:.12em}.evboard.ring .ev-pt:hover circle.d,.evboard.ring .ev-pt:focus-visible circle.d{r:19}.evboard.ring .ev-pt.on circle.d{r:20}
-.evboard.ring{max-width:660px;margin-left:auto;margin-right:auto;border-radius:50%;aspect-ratio:1}
-.ev-hub{fill:#e8d3a2;stroke:#8a7440;stroke-width:2}.ev-kul{stroke:#a88c4f;stroke-width:3;stroke-linecap:round}
-.ev-hy{font:700 46px Oswald,sans-serif;fill:#1c2a2e}.ev-ht{font:700 14px 'Noto Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em}
-.ev-life{fill:none;stroke:#1c2a2e;stroke-width:2.2;stroke-dasharray:3 6;stroke-linecap:round;opacity:.45}
-.ev-dec{font:600 11px "Noto Sans",sans-serif;fill:#8a7a52}
-.ev-tick{stroke:rgba(138,116,64,.25);stroke-width:1}
-.ev-pt{cursor:pointer;outline:none}
-.ev-pt circle.d{stroke:#fbf5e6;stroke-width:3;transition:r .25s}
-.ev-pt circle.h{fill:none;stroke:var(--deep);stroke-width:2.5;opacity:0;transition:opacity .2s}
-.ev-pt text{font:600 11px "Noto Sans",sans-serif;fill:#4d4a3a;pointer-events:none}
-.ev-pt:hover circle.d,.ev-pt:focus-visible circle.d{r:14}
-.ev-pt.on circle.d{r:15}.ev-pt.on circle.h{opacity:1}
-.ev-pt.on text{fill:var(--deep);font-weight:800}
-.ev-pt.off{opacity:.15;pointer-events:none}
-.evcard{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:16px;background:var(--card);border-radius:20px;padding:18px 20px;border-left:6px solid var(--c,#b8963f);box-shadow:0 20px 40px -30px rgba(28,42,46,.5)}
-.evcard .yr{font:700 44px/1 Oswald;color:var(--c,#1b6f9a);min-width:120px}
-.evcard .tp{font:600 12px "Noto Sans";color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
-.evcard h3{font-size:26px;margin:4px 0 6px;text-transform:none}
-.evcard p{margin:0;font-size:15px}
-.evcard .src{font-size:12px;color:var(--mute);margin-top:8px}
-.evcard .nv{display:flex;gap:8px}
-.evcard .nv button{width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:var(--sand);font-size:20px;cursor:pointer}
-.evcard .nv button:disabled{opacity:.3;cursor:default}
-.evcard.flash{animation:fadein .3s ease}
+/* journey / scrollytelling map */
+.journey{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;margin-top:40px}
+.mapbox{position:sticky;top:70px;height:max-content}
+.map{position:relative;background:linear-gradient(180deg,#f7efda,#efe2c2);border-radius:26px;padding:10px;box-shadow:0 30px 60px -40px rgba(28,42,46,.5)}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.kz{fill:#e2cf9c;stroke:#8a7440;stroke-width:1.6;stroke-linejoin:round}
+.kz-shadow{fill:rgba(28,42,46,.12);transform:translate(6px,8px)}
+.seg{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.2,1)}
+.seg.dark{stroke:#b3261e}
+.seg.on{stroke-dashoffset:0}
+.city circle.dot{fill:var(--deep);stroke:#fff;stroke-width:3;transition:r .4s}
+.city .ring{fill:none;stroke:var(--blue);stroke-width:2;opacity:0}
+.city.on .ring{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{r:8;opacity:.9}100%{r:34;opacity:0}}
+.city text{font:600 22px Oswald;fill:var(--deep);paint-order:stroke;stroke:#f3e8cc;stroke-width:6px;text-transform:uppercase;letter-spacing:.05em}
+.city.minor text{font-size:15px;fill:#6b3a2a}
+.city.minor circle.dot{fill:#b3261e;stroke-width:2}
+.traveler{fill:var(--sun);stroke:var(--deep);stroke-width:3}
+.mapcap{position:absolute;left:18px;bottom:14px;font:500 15px Oswald;text-transform:uppercase;letter-spacing:.06em;color:var(--deep);background:rgba(247,239,218,.9);padding:4px 10px;border-radius:999px}
+.chap{display:flex;flex-direction:column;justify-content:flex-start;padding:28px 0 20px}
+.chap:last-child{min-height:70vh}
+.chap .when{font:700 54px/1 Oswald;color:var(--blue)}
+.chap.dark .when{color:#b3261e}
+.chap h3{font-size:30px;margin:8px 0 12px}
+.chap .ev{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--grass)}
+.chap .ev.dark{border-left-color:#b3261e}
+.chap .ev b{font:500 16px Oswald;color:var(--blue);letter-spacing:.04em}
+.chap .ev p{margin:4px 0 0;font-size:15px}
+.chap .src{font-size:12px;color:var(--mute);margin-top:6px}
 
 /* graph legend */
 .glegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13px;color:#4d4a3a}
@@ -168,6 +160,7 @@ h3.sub{font-size:26px;margin:46px 0 0}
   .fcard{grid-template-columns:1fr}.fcard .big{min-height:240px}
   .fcard h3{font-size:26px}
 }
+@media (prefers-reduced-motion:reduce){.seg{transition:none}}
 @media (prefers-reduced-motion:reduce){.fcard.pop{animation:none}.face .ph{transition:none}}
 
 /* works */
@@ -201,11 +194,13 @@ footer b{font:700 22px Oswald;color:var(--sun);display:block;margin-bottom:6px;t
 
 @media (max-width:820px){
   .intro{grid-template-columns:1fr;gap:24px}
-  .evboard{border-radius:18px}
-  .evcard{position:sticky;bottom:10px;z-index:6;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 14px;max-height:46svh;overflow:auto;box-shadow:0 -10px 40px -16px rgba(28,42,46,.45)}
-  .evcard>div:nth-child(2){grid-column:1/-1;grid-row:2}.evcard .yr{font-size:28px;min-width:0}.evcard h3{font-size:20px}.evcard p{font-size:14px}.evcard .nv button{width:38px;height:38px}
+  .journey{grid-template-columns:1fr;gap:0;margin-top:20px}
+  .mapbox{top:52px;z-index:5;margin:0 -20px;padding:8px 12px;background:var(--sand)}
+  .map{border-radius:18px;padding:6px}
+  .city text{font-size:30px}.city.minor text{display:none}
+  .chap{min-height:auto;padding:22px 0 46px}
+  .chap .when{font-size:42px}
   .gpanel{grid-template-columns:1fr}
-  .evboard.ring+.evcard{position:static;max-height:none}
   section{padding:56px 0}
 }
 </style>
@@ -241,11 +236,15 @@ footer b{font:700 22px Oswald;color:var(--sun);display:block;margin-bottom:6px;t
   <div class="works" id="worksEl"></div>
 </div></section>
 
-<section id="events" class="evsec"><div class="wrap">
-  <div class="sh"><h2>Оқиғалар картасы</h2><p>Ғалымның өміріндегі оқиғалар орны мен уақыты бойынша: әр жол — бір мекен, әр нүкте — бір оқиға. Нүктені басыңыз немесе ← → батырмаларымен жылжыңыз.</p></div>
-  <div class="evfilt" id="evFilt" role="group" aria-label="Оқиға түрі"></div>
-  <div class="evboard" id="evBoard"><svg id="evSvg" aria-label="Оқиғалар картасы"></svg></div>
-  <div class="evcard" id="evCard" aria-live="polite"></div>
+<section id="events" style="padding-top:20px"><div class="wrap">
+  <div class="sh"><h2>Оқиғалар картасы</h2><p>Төмен айналдырыңыз — карта ғалымның өмір жолын қалаларға сызып береді.</p></div>
+  <div class="journey">
+    <div class="mapbox"><div class="map">
+      <svg id="mapSvg" viewBox="0 0 1000 560" aria-label="Қазақстан картасы: Семей, Алматы, Қарағанды"></svg>
+      <div class="mapcap" id="mapcap">Семей</div>
+    </div></div>
+    <div id="chaps"></div>
+  </div>
 </div></section>
 
 <section id="sky" class="faces"><div class="wrap">
@@ -562,91 +561,43 @@ onVisible($$('.stat b'),el=>countUp(el,+el.dataset.n,el.dataset.s));
     requestAnimationFrame(frame);}
   requestAnimationFrame(frame);})();
 
-/* ---------- оқиғалар картасы: мекен × уақыт ---------- */
-const EV=QM.events.map((e,i)=>({...e,i,y0:parseInt(e.yr)})).sort((a,b)=>a.y0-b.y0||a.i-b.i);
-const LANE=Object.fromEntries(QM.lanes.map((l,i)=>[l.id,i]));
-const evOn=new Set(Object.keys(QM.evTypes));let evCur=0,evGeo=[];
-const evSvg=$('#evSvg');
-$('#evFilt').innerHTML=Object.entries(QM.evTypes).map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="true" style="--c:${t.c}"><i></i>${t.n}</button>`).join('');
-function evLayout(){
-  const v=innerWidth<=820,n=EV.length,L=QM.lanes.length;
-  if(!v){const lw=150,cw=62,top=40,lh=104,W=lw+n*cw+20,H=top+L*lh+10;
-    return {v,W,H,pt:(k)=>[lw+cw*(k+.5),top+lh*(LANE[EV[k].place]+.5)],
-      lanes:QM.lanes.map((l,i)=>({x:0,y:top+i*lh,w:W,h:lh,tx:16,ty:top+i*lh+lh/2-2,l})),dec:k=>[lw+cw*(k+.5),24]};}
-  const gw=58,top=64,rh=50,cwid=(360-gw)/L,W=360,H=top+n*rh+16;
-  return {v,W,H,pt:(k)=>[gw+cwid*(LANE[EV[k].place]+.5),top+rh*(k+.5)],
-    lanes:QM.lanes.map((l,i)=>({x:gw+i*cwid,y:0,w:cwid,h:H,tx:gw+i*cwid+cwid/2,ty:26,l})),dec:k=>[8,top+rh*(k+.5)+4]};
-}
-const EV_MODE=document.body.dataset.ev||'grid';
-function evDrawRing(){
-  const n=EV.length,C=380,R=[150,222,294],BW=66,a0=-62,span=304;
-  const ang=k=>(a0+span*k/(n-1))*Math.PI/180, pol=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
-  evGeo=EV.map((e,k)=>pol(R[LANE[e.place]],ang(k)));
-  evSvg.setAttribute('viewBox','0 0 760 760');
-  let h=`<circle cx="${C}" cy="${C}" r="${R[2]+BW/2+34}" fill="rgba(184,150,63,.08)"/>`;
-  // place rings
-  h+=R.map((r,i)=>`<circle class="ev-ring${i%2?' alt':''}" cx="${C}" cy="${C}" r="${r}" stroke-width="${BW}"/>`).join('');
-  // spokes (уықтар) and years
-  h+=EV.map((e,k)=>{const a=ang(k),[x1,y1]=pol(R[0]-BW/2,a),[x2,y2]=pol(R[2]+BW/2,a),[tx,ty]=pol(R[2]+BW/2+12,a),deg=a*180/Math.PI,flip=deg>90&&deg<270;
-    return `<line class="ev-tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text class="ev-dec" x="${tx}" y="${ty}" dominant-baseline="middle" text-anchor="${flip?'end':'start'}" transform="rotate(${flip?deg-180:deg} ${tx} ${ty})">${e.y0}</text>`;}).join('');
-  // ring names in the top gap
-  h+=QM.lanes.map((l,i)=>`<text class="ev-lname" x="${C}" y="${C-R[i]+5}" text-anchor="middle" style="font-size:14px">${l.n}</text>`).join('');
-  // life line
-  let d=`M${evGeo[0][0]} ${evGeo[0][1]}`;
-  for(let k=1;k<n;k++){const r0=R[LANE[EV[k-1].place]],r1=R[LANE[EV[k].place]];
-    if(r0===r1)d+=` A${r1} ${r1} 0 0 1 ${evGeo[k][0]} ${evGeo[k][1]}`;
-    else{const am=(ang(k-1)+ang(k))/2,[cx,cy]=pol((r0+r1)/2,am);d+=` Q${cx} ${cy} ${evGeo[k][0]} ${evGeo[k][1]}`;}}
-  h+=`<path class="ev-life" d="${d}"/>`;
-  // shanyrak centre
-  const rc=R[0]-BW/2-14;
-  h+=`<circle cx="${C}" cy="${C}" r="${rc}" class="ev-hub"/><circle cx="${C}" cy="${C}" r="${rc-10}" fill="none" stroke="#c8a865" stroke-width="2"/>`;
-  [0,1].forEach(j=>[-1,1].forEach(sg=>{const off=sg*(14+j*16);h+=`<line x1="${C+off}" y1="${C-rc+10}" x2="${C+off}" y2="${C+rc-10}" class="ev-kul"/><line y1="${C+off}" x1="${C-rc+10}" y2="${C+off}" x2="${C+rc-10}" class="ev-kul"/>`;}));
-  h+=`<circle cx="${C}" cy="${C}" r="66" fill="#fbf5e6" opacity=".93"/><text id="evHubY" class="ev-hy" x="${C}" y="${C+8}" text-anchor="middle"></text><text id="evHubT" class="ev-ht" x="${C}" y="${C+30}" text-anchor="middle"></text>`;
-  h+=EV.map((e,k)=>{const [x,y]=evGeo[k],c=QM.evTypes[e.type].c;
-    return `<g class="ev-pt" tabindex="0" role="button" data-k="${k}" aria-label="${e.yr}: ${esc(e.title)}"><circle class="h" cx="${x}" cy="${y}" r="27"/><circle class="d" cx="${x}" cy="${y}" r="15" fill="${c}"/></g>`;}).join('');
-  evSvg.innerHTML=h;evMark();
-}
-function evDraw(){
-  if(EV_MODE==='ring'){$('#evBoard').classList.add('ring');return evDrawRing();}
-  const G=evLayout();evGeo=EV.map((e,k)=>G.pt(k));
-  evSvg.setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
-  let h=G.lanes.map((a,i)=>`<rect class="ev-lane${i%2?' alt':''}" x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}"/>`+
-    (G.v?`<text class="ev-lname" style="font-size:12.5px" x="${a.tx}" y="${a.ty}" text-anchor="middle">${a.l.n}</text><text class="ev-lnote" x="${a.tx}" y="${a.ty+16}" text-anchor="middle">${a.l.id==='karaganda'?'Қарлаг':''}</text>`
-         :`<text class="ev-lname" x="${a.tx}" y="${a.ty}">${a.l.n}</text><text class="ev-lnote" x="${a.tx}" y="${a.ty+17}">${a.l.note}</text>`)).join('');
-  // ticks per event
-  h+=EV.map((e,k)=>{const [x,y]=evGeo[k];return G.v?`<line class="ev-tick" x1="${58}" x2="${G.W}" y1="${y}" y2="${y}"/>`:`<line class="ev-tick" x1="${x}" x2="${x}" y1="34" y2="${G.H}"/>`;}).join('');
-  // life line through points (smooth)
-  let d=`M${evGeo[0][0]} ${evGeo[0][1]}`;
-  for(let k=1;k<evGeo.length;k++){const [x0,y0]=evGeo[k-1],[x1,y1]=evGeo[k];d+=G.v?` C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`:` C${(x0+x1)/2} ${y0} ${(x0+x1)/2} ${y1} ${x1} ${y1}`;}
-  h+=`<path class="ev-life" d="${d}"/>`;
-  // decade/year labels on axis
-  h+=EV.map((e,k)=>{const [x,y]=G.dec(k);return `<text class="ev-dec" x="${x}" y="${y}" ${G.v?'':'text-anchor="middle"'}>${e.y0}</text>`;}).join('');
-  h+=EV.map((e,k)=>{const [x,y]=evGeo[k],c=QM.evTypes[e.type].c;
-    return `<g class="ev-pt" tabindex="0" role="button" data-k="${k}" aria-label="${e.yr}: ${esc(e.title)}"><circle class="h" cx="${x}" cy="${y}" r="21"/><circle class="d" cx="${x}" cy="${y}" r="11" fill="${c}"/></g>`;}).join('');
-  evSvg.innerHTML=h;evMark();
-}
-function evMark(){const hy=$('#evHubY');if(hy){const e=EV[evCur];hy.textContent=e.y0;$('#evHubT').textContent=QM.evTypes[e.type].n;$('#evHubT').setAttribute('fill',QM.evTypes[e.type].c);}
-  $$('.ev-pt',evSvg).forEach(g=>{const k=+g.dataset.k;g.classList.toggle('on',k===evCur);g.classList.toggle('off',!evOn.has(EV[k].type));});}
-function evVisible(){return EV.map((e,k)=>k).filter(k=>evOn.has(EV[k].type));}
-function evShow(k,flash=true){evCur=k;const e=EV[k],t=QM.evTypes[e.type],lane=QM.lanes[LANE[e.place]],vis=evVisible(),pos=vis.indexOf(k);
-  const c=$('#evCard');c.style.setProperty('--c',t.c);
-  c.innerHTML=`<div class="yr">${e.yr}</div><div><div class="tp">${t.n} · ${lane.n}</div><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p><div class="src">${srcRef(e.src)}</div></div>
-  <div class="nv"><button type="button" data-d="-1" aria-label="Алдыңғы оқиға" ${pos<=0?'disabled':''}>←</button><button type="button" data-d="1" aria-label="Келесі оқиға" ${pos>=vis.length-1?'disabled':''}>→</button></div>`;
-  if(flash){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');}
-  evMark();}
-function evStep(d){const vis=evVisible();if(!vis.length)return;let p=vis.indexOf(evCur);p=p<0?0:Math.max(0,Math.min(vis.length-1,p+d));evShow(vis[p]);const g=$(`.ev-pt[data-k="${vis[p]}"]`,evSvg);if(g&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#evBoard'))g.focus();}
-evSvg.addEventListener('click',e=>{const g=e.target.closest('.ev-pt');if(g)evShow(+g.dataset.k);});
-evSvg.addEventListener('keydown',e=>{const g=e.target.closest('.ev-pt');if(!g)return;
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();evShow(+g.dataset.k);}
-  if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();evStep(1);}
-  if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();evStep(-1);}});
-$('#evCard').addEventListener('click',e=>{const b=e.target.closest('.nv button');if(b)evStep(+b.dataset.d);});
-$('#evFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
-  if(evOn.has(t)&&evOn.size>1)evOn.delete(t);else evOn.add(t);
-  $$('#evFilt button').forEach(x=>x.setAttribute('aria-pressed',evOn.has(x.dataset.t)));
-  if(!evOn.has(EV[evCur].type))evCur=evVisible()[0];evShow(evCur,false);});
-let evW=innerWidth;addEventListener('resize',()=>{if(EV_MODE!=='ring'&&(evW<=820)!==(innerWidth<=820))evDraw();evW=innerWidth;});
-evDraw();evShow(0,false);
+const MAP={"w":1000,"h":560,"kz":"M88,346.2L87,347.1L85.7,346.6L84.1,342.4L85.6,338.9L86.6,338.3L88,338.1L88,338.9L85.9,340.2L85.2,342.2L86.2,344.9ZM92,342.9L91,343.2L91,340.9L92.4,339.3L93.7,339.3L92.7,342.1ZM152.5,339.3L152,339.6L150.6,338.4L149.8,336.6L151.5,335L152.7,335.5L153.1,337.7ZM606,480L603.8,481.6L601.3,482.2L600,483.2L598.8,485.3L597.6,487.2L596.9,487.9L595.7,487.9L594.4,486.5L592.4,486.7L590.2,488.5L587.6,491.5L584.4,496.1L581,498.6L576.5,500.7L573.2,501.7L570.7,503.4L566.5,506.5L565.7,508.3L562.6,509.5L560.1,510.8L557.8,513L557.3,516.6L555.8,518.7L552.4,521.7L549.4,524.6L547.4,527.5L545.4,530.5L544.8,532.2L544.8,534.5L545.8,536.3L546,538.2L545.3,539.5L543.3,540L541,539.7L537.7,538.4L534.2,536.2L532.9,535.1L531.1,533.2L531.4,531.3L532.2,527.8L532.8,525.4L531.4,524.3L530.3,523L529.5,521.8L528,519.5L526.2,520.1L524.5,520.7L522.7,519.9L517.2,520.3L513.1,520.6L509.2,520.8L504.2,521.2L498.3,521.6L496.6,521L495.5,520.3L494.4,517L493.8,514.3L492.7,509.1L492,505.2L491,500.4L490.5,495.2L490.1,491.5L485.6,491.4L482.1,491.2L477.3,491L477.4,488.1L477.4,484.4L477.6,480.2L478.5,474.6L478.9,469.9L479.4,464.2L479.7,460.5L480.1,456.4L477.6,457.6L474.9,459L472.4,460.3L470.6,456.9L469,453.7L466.5,448.7L464.8,444.9L461.5,442.7L459,441L456.5,438.3L454.4,435.4L452.5,432.7L450.1,430.4L447.7,431L444.9,432.4L442.3,433.7L439.5,435.1L438.1,435.7L434.9,435.4L432.1,435L427.2,434.4L423,433.9L418.7,433.4L412.8,432.6L406.8,431.8L402.7,432.2L397.6,432.8L392.1,433.5L387.6,434L381.9,434.6L377.7,435L375.6,434.8L373.1,431.6L369.3,426.6L367,423.5L364.7,420.5L361.5,416.2L358.8,412.8L356.2,409.7L354.9,406.8L354.3,403.2L353,401.5L349.9,399.1L346.7,396.5L343.4,393.9L340.2,391.3L337,388.7L333.7,386.1L330.5,383.5L327.3,380.9L324.1,378.4L320.9,375.7L317.7,373.1L314.5,370.5L311.4,367.8L308.1,365.2L305,362.5L301.9,359.9L298.7,357.2L296.2,355.3L293.5,355.4L289.5,356.1L285.3,357L281.2,357.7L273.7,359L268.9,359.8L265.1,360.6L261.1,361.4L255.9,362.3L251.4,363.1L246.2,364.1L241.7,364.9L237.8,365.6L233.7,366.3L230.5,366.9L229.4,374.9L228.2,382.8L227.1,390.8L226,398.8L224.8,406.8L223.7,414.8L222.6,422.7L221.4,430.7L220.3,438.7L219.2,446.7L218,454.7L216.9,462.7L215.9,470.7L214.7,478.7L213.6,486.7L212.5,494.7L211.3,494.5L208.7,494.6L204.4,495.1L200.8,495.2L199.3,494.6L198.1,493.6L197.1,491.6L195.7,489.2L194,487.2L192.3,483.3L191.2,480.3L188.2,473.7L188,471.8L187.5,469.7L186.6,468L182.6,463.3L177.9,458.9L173.3,454.6L171.9,453.6L169.7,452.1L166.8,451.5L164.7,451.4L158.3,451.5L153.4,452L146.6,452.7L141.2,453.8L140,454.2L136,456L130.7,459.2L124.4,463.9L124.5,460.1L125.3,454.4L125.7,452.7L128,448.2L130,445.2L131.9,442.1L133.1,437.8L133.4,430.5L132.5,428.7L131.2,427.9L129.7,427.5L126.9,427.3L125.5,427.6L123.7,424.7L121,423.9L119.4,424.2L117.9,424.3L116.5,423.3L115.4,421.6L114.8,420L114.5,418.1L113.1,414.3L111.3,412L108.8,411.1L104.6,410.3L103.3,409.8L103.6,407.8L105,403.6L105.5,401.4L105.7,399.2L105.3,397.3L104.7,395.7L102.8,392.7L101.6,388.8L100,381L99,372.4L98.1,370.9L96,369.1L90.9,367L87.7,365.2L86.6,363.9L86.3,362L86.8,360.1L87.6,357.9L88.8,356.2L91.8,355.3L97.8,356.3L102.8,357.6L106.8,361.9L108.2,363L109.7,363.5L113.2,363.1L114.9,363.2L118.9,364.3L118,362.5L116.7,361.3L115.1,361.1L113.8,360.1L112.2,356.6L109,352.2L108.4,350.6L108.6,348.2L109.8,346.4L113,344.9L115.8,342.6L117.7,339L119,337.6L121.6,335.3L124.4,336.4L129.5,335.4L137,337.2L146.3,338.4L148.7,339.1L154.2,342.1L157.5,343.5L161.4,344.7L164.6,344.4L162.2,341.2L156.8,337.1L155.8,334.2L159.8,327.6L164.7,321.7L168.3,314.4L169.1,306.6L168.3,304.3L169.1,301.8L170.8,300L172.1,298L171.8,295.4L170.9,291.2L170.3,289.7L167.8,287.1L162.3,286L157.9,284L156.3,284.7L155.2,286L153.9,286.6L150,287.9L148.7,288L147.6,287.4L146.2,284.9L144.7,284.9L140.2,282.6L138.6,279.3L137.8,278.7L130.7,274.9L128.1,273.9L121.6,275L116.6,277.2L115.2,277.3L112.5,278.8L111.2,278.8L109.9,278.2L108.7,278.1L105.4,280.4L99.8,282.7L97,284.3L94.1,285.1L90.9,285.2L87.9,284.7L86.6,285.2L83.1,284.7L80.8,284.8L80.4,285.9L80.3,288.6L78.7,287.3L76.4,288.6L76.6,290.4L75.6,289.8L71,285.3L67.2,282L63.8,279.1L63.3,278.6L62.6,277.4L62.2,275.7L62.4,274L63.1,272.9L64.2,272.4L65.4,272.3L66.2,272.8L67.2,273.8L68.9,275.2L71.4,275.9L73.1,275.6L73.7,274L72.2,267.1L70.6,261.5L69.3,255.4L68.7,253.1L66.5,247.7L64.5,242.4L63,237.7L62,236.1L58.2,234.6L50.8,231.7L48.2,230.6L45.7,231.2L43.3,231.6L41.7,229.3L40.8,226L40.6,223.4L41.6,221L42.7,217.4L42.4,213.6L41.5,211.4L38.5,209.2L35,205L35.2,199.3L39.4,192L44.2,187.3L47.2,185.6L49,183.9L49.8,182.2L50,180.4L49,178.3L47.2,176L46.7,173.5L48.4,169L51.5,162.8L55.2,158.1L58.9,156L62.1,154.5L63.6,152.8L64.4,150.1L65,147.4L66.2,145.7L67.6,144.4L69.1,143.4L71.2,142.3L73.3,142.4L75.3,144.2L77.6,148.3L80.7,155.9L82.2,160.7L82.9,162.3L84.7,165.4L86.6,166.9L90.6,166.2L94.6,165.2L96,164.3L97.1,162.8L97.3,159.7L97,157.5L96.8,154.9L96.7,150.4L97.6,143.5L97.2,141.1L98,141.1L99.6,141.9L101.1,142.4L103.8,141.5L107.6,139.5L114.3,136.5L116.2,133.9L117.8,131L119.9,129.4L123.7,129.6L127.2,129.4L130.1,127.6L134.2,126.5L137.6,125.9L139.1,125.1L140.5,123.7L145,119.7L148.3,117.4L151.3,115L152.5,113.3L154.3,114L156.9,116L159.8,117.8L161.7,120.1L161.8,122L161.7,123.5L162.5,124.5L163.5,124.8L165.3,124.8L168.2,125.3L172.2,123.6L178.1,120.5L182.8,120.1L185.1,121.5L186.4,124.9L187.5,128.1L188.9,129.4L189.9,129.6L190.2,129.7L192.4,129.5L192.5,129.5L194.4,130L196,131.3L198.8,131.8L203.1,131.9L203.5,131.6L205.4,132.4L207.6,134.1L209.2,136L211.6,141.7L213.3,143.3L216.9,145.8L218.5,147.7L220.2,150.7L221,152.4L222.9,155.6L224.8,160.7L224.8,164.5L224.9,167.7L225.6,169.4L226.5,169.7L227.4,169.3L228.5,168L229.2,165.7L229.7,161.5L229.5,157.9L228.7,156.7L228.5,155.4L229.4,154L231,153.5L232.8,154.2L235.5,156.7L238.4,159.7L241.6,164.6L244.9,167.9L248.6,170.7L251.7,171.9L254.2,171.6L257.4,170.2L260.3,168.5L261.8,166.4L263,164.2L267.4,161.5L271.5,159.1L273.1,159.9L274.1,160.9L278.1,159.6L279.5,159.3L283.1,159L286.6,160.5L289.2,164L291.8,166.4L294.4,166.5L296.6,165.7L298.2,163.9L299.5,161.8L301.1,160.4L301.4,160.4L305.8,161.7L308.6,161.9L309,161.6L312.6,162.6L316.5,166.3L318.6,170.2L321.5,175.1L322.8,176.8L325,177.6L326.7,178.1L329.1,179L335.2,180.6L336.1,181.3L336.7,182.1L335.9,184.6L336.4,185.3L341.6,183.9L343.1,182.7L345.1,179.1L347,175.4L348.1,174.1L349.3,173.9L350.5,174.5L352,176.9L354,179.4L357,180.5L358.8,181L361.6,181.4L368.5,180.9L375,178.6L378.8,175.9L380.8,171.4L382.2,166.4L384,163.2L383.6,159.9L380.7,156.5L379.7,155.4L372.2,153.1L371.9,151.8L371.4,151.4L364.2,148L360.7,146.5L359.8,144.6L359.4,142.1L357.2,139.8L352.8,137.4L352.1,135.8L353,134.4L356.8,133L361.2,129.8L362.9,129.2L366.6,129.4L370.2,126.8L372.7,125.3L374.1,123.4L373.9,121.3L371,114.9L370.3,111.1L371.1,108.8L373.2,106.3L374.4,104.9L376,102.5L376.9,101.1L380.3,100.8L384.4,100.9L387.2,101.7L391.2,102.3L394.7,103L396.4,103.6L397.9,102.8L398.9,101.5L399,99.7L397.7,97.8L392.6,95.1L390.5,93.1L388.7,93.2L385.8,92.4L383.3,90.9L380.9,90.3L380.3,88.5L380.9,86.1L382,84.8L383.7,84.2L385.6,84.7L387.7,83.8L388.4,83.3L388.6,82.5L388.3,81.4L387.4,80.4L386.2,80.1L384.5,80.8L382.7,81.1L379.6,79.8L377.2,78.2L377.5,77L379.4,75.2L380.4,73.8L380.5,71.7L380.7,69.2L381.6,66.4L383.5,64.6L385.7,63.7L391.1,66L397.8,68.2L399,68L399.4,67.1L400.3,66.3L409.8,66.5L411.7,65.6L412.6,64.7L421.9,63.9L423,62.8L424.4,61.7L426.5,61.8L429,61.5L432.6,60.3L435,59.6L435.5,59.6L438.1,60L441.3,59.1L442,58.6L442.6,57.9L445.4,56.4L450.9,55.3L452.2,56.1L454.8,56.5L458.1,56L460.5,55.1L461.9,56.1L463.7,57.2L465.3,56.4L466,53.6L467,51L468.7,49.8L469.9,49.4L471.1,48.4L472,47.3L476.7,47.6L481,45L481.8,46.3L487.2,46L494.1,44.3L498.2,43.6L505.2,41.8L508.4,40.4L513.1,39.4L517.3,38.8L520.1,36.2L522.3,35.8L525.1,35.6L526.7,35L527.7,34L528.4,32.2L528,30L527.6,28.4L529.5,27.5L532.3,27.1L534,26.7L537.7,23L540.3,21.2L543,20L548.5,20.5L553.4,20.9L558.5,22.4L561.2,24.5L563.5,26.1L565.7,26.8L567.6,27.3L569.8,26.4L571.4,25.3L572.2,23.9L573.6,22.8L578.6,21.7L579.7,23.2L582.4,27.8L584.3,34L587.6,42.2L589,46.2L588.6,48.4L588.7,51.3L588.7,54.6L586.8,58.3L587.8,60L592.9,61.6L599.9,60.5L604.2,58.7L606.6,59.1L607.8,58.1L608.5,55.4L610.1,54.6L611.9,56.4L613.4,59.5L614.7,61.5L614.8,64L615.5,67.1L616.4,67.8L618.1,66.5L619.1,65.7L619.4,64.7L618.8,63.6L618.4,62.4L618.7,61.2L619.5,60.8L622,60.9L625.6,61.3L630.2,65.4L632.6,66L633.6,66L635.7,65.6L638.2,64.1L639.8,62.4L640.3,61.5L641.3,61.6L642.3,62.2L642.5,63.9L642,66.3L639.6,68.6L636.5,70.9L634.9,74.7L634.7,78.6L635.8,80.5L636.6,81.7L636.9,83.5L637.7,83.7L639,82.8L642.3,78.8L644,77.6L646.7,76.8L651.1,76.7L654.1,77.7L655.7,79.2L657.4,80.6L658.4,79.9L658.8,78.2L658.6,76.3L658.9,74.8L663.3,70.5L666.3,67.7L667.3,67.3L669.5,67.6L670.8,67.2L674,64.5L677,61.5L677.1,59.6L677,57.9L677.8,57.1L682.2,56L682.9,55.6L686.6,53.4L691.5,49.6L693.9,47.4L698.5,46L699.3,45.3L700.7,43.8L703.4,41.8L705,41.4L704.6,45.7L703.4,50.8L702.6,52.3L697.8,52.6L698,53.9L699,55.9L699.6,56.9L700.3,57.9L701.8,59.6L707.4,63.2L714.6,67.6L722.4,72.7L727.9,76.2L730.1,78.1L731.6,79.6L736.1,85.2L740.4,90.5L747.7,99.8L754.4,108.8L761.9,118.7L766.1,124.4L775.1,136.3L777.6,140.1L782.4,147L786.7,153.6L790.5,159.4L792.3,159.7L792.2,158L792.3,156.8L793.1,156L794.8,153.8L795.8,153.2L797.4,153.1L799,151.8L799.3,150L798.4,146.7L797.9,145.3L798.1,143.6L799,142.7L800.1,142L801.3,141.5L801.9,139.5L803.7,138.7L805.4,138.7L806.8,138.5L808.3,139.6L809.3,141.3L810.7,141.3L812.9,140.6L813.4,142.1L813.2,144.8L812.9,146.9L813,148.6L814.3,149.1L818.4,147.7L820,147.7L820.8,149.3L821.6,150.5L822.2,152L822.1,153.9L823.1,154.9L826.7,154.2L829.2,152.9L833.2,152L837.1,153.3L839.5,152.5L841.9,151.2L845.6,150.9L847.9,148.9L849.3,146.7L849.5,145.1L850.2,144.1L853.7,143.4L855.8,142.8L857,140.3L858.2,139L860.7,138.3L862.5,137.9L867.7,138.9L871.1,140L874.7,141.6L876.8,142.7L878.8,145.8L881.5,147.8L883.8,150.3L884.9,153.1L887.4,157.9L889.2,159.3L890.9,158.9L893.2,159.1L895.7,159.1L901.7,161.7L903.5,161.4L905.2,162L905.8,163.7L905.7,165.8L906.8,167.6L909.1,169.7L910.9,171.8L913.3,174.4L914.1,175.9L915.5,176.2L917.2,174.9L920.1,174.9L929,174.5L930.2,174.4L931.5,175.9L932.7,175.5L934.1,175L936.1,174.8L937,172.9L937.8,171.2L940.1,168.7L941.8,165.8L943.3,163.2L944.6,162.6L946,163.2L946.5,165L945.4,166.7L944.7,168.6L945.4,170.1L947.4,169.8L950.2,171.6L954.7,176.4L956.1,177.4L958,178.1L959.7,178.1L961.9,178.4L963.9,180.4L965,182.3L962.8,182.2L958.7,183.1L956.4,184.1L955.2,184.7L953.9,186.5L953,188.3L953.1,190.8L954.5,193.3L955,199L954.3,201.5L952.7,205.7L951.3,206.9L949.1,208.2L946.9,209.9L942.5,212.1L937.5,213.9L935.9,215.1L935.2,217.9L934.7,220.2L934.5,222L934.4,227.5L934.6,232.4L936.8,238L939,244.2L939.5,246.4L941.6,249.4L942.7,251.3L943.1,254.2L941.8,256.9L941.5,260.1L940.7,261.6L937.8,263L935,264L932.8,267.2L930.9,269.5L927.9,272.6L926.3,273.4L925.1,272.5L923.8,270.1L922.4,269.3L920.6,269.5L919.2,269.9L914.6,270.2L911.6,270.9L909.6,271.9L907.2,272.7L902.7,272.7L899.7,272.6L897.7,272.2L892.8,270.9L886.3,269.5L883.8,269.2L882.6,270.3L882.6,271.8L883.1,275.6L882.9,278.1L881.1,290.7L880.3,299.4L878.6,307.8L878.6,313.3L878,320.4L877,325.6L876.8,328.4L876.9,329.5L877.5,330.9L880.9,332L884.2,332.4L885.1,332.8L885.8,334.5L886.2,337.3L886.2,340L885.6,342.3L885,343.5L883.9,343.9L881.6,342.9L879.6,341.7L878.1,341.6L874.8,343.1L871.8,344.9L870.7,345.1L868.7,344.7L866.5,343.6L865.2,340.8L863.3,339.8L861.4,341.5L855.3,345L848.6,348.9L844.4,351.1L842.5,351.3L839.1,352.2L836.1,353.4L834,354.9L829.7,357.1L825.7,358.7L823.4,361.3L821.8,363.8L822.1,364.5L823.7,365.5L825.4,366.3L828.6,365.5L831.6,364.8L834.5,365.6L837,366.1L837.8,367.1L837.3,368.2L836,368.7L835.6,369.5L836.1,370.5L835.6,373.2L835.9,377.2L837,381L837.9,384.5L838,386.4L838.3,389L839.6,390.6L841.1,393.7L843.1,395.5L846.8,402.2L848.9,406.1L851.1,410.6L850.6,413.3L850.9,414.8L852.7,415.8L853.8,418.1L854.8,419.5L854.9,420.9L854.3,421.7L850.8,421.4L848.2,423.3L845.5,425.3L845.3,426.2L845.4,427L845.8,427.7L847.7,428.8L850.3,429.2L850.3,430.5L847.5,431.7L843.5,434.5L842.6,436.8L842,439.3L842.2,440.8L843.3,444.4L844.7,448.4L846.6,452.6L847,453.9L846.5,454.9L846,455.6L841.8,452.3L837.3,449.2L834.1,448.8L828.8,449L826,449.4L824.3,448.8L822.4,446.9L820.2,445.1L817.5,443.4L816.1,440.3L815,439.9L813.3,440.6L810.4,440.9L808.8,440.8L806.3,440.6L802.3,439.9L799.2,439.1L795.3,439.4L793.2,440L786.3,441.2L780.6,440.7L775.9,441.1L773.1,441.5L771.8,441.6L769.5,441.9L766,442L761.2,440.6L759.4,440.7L758.3,440.9L750.9,443.4L747.5,444.2L740,444.9L732.7,445.6L730.3,445.6L729,445.8L726.6,449.7L725.5,450.5L718.5,450.4L710.1,448.9L703.9,446.9L698.7,444.7L691.7,441L687.5,439.2L687.1,440.5L686,441L684.6,441.3L681,441.4L679.6,443.7L675.5,445.7L672.8,447.3L671.6,449L669.7,459.8L669.3,463.7L671.7,470L669.5,469.8L666.9,468.3L666,467.1L663.5,466.5L654.8,466L653,464.6L651.9,463.4L649.6,462.8L646.4,462.4L639.3,460.1L636.3,460.2L627.3,458.6L625.9,458.8L625.3,458.9L621.8,460.5L619.6,461L617.3,460.6L613.1,462.5L610.9,465L609.2,468L607.4,469.8L607,472.5L605.8,474L604.4,476.9L604.5,478.5Z","pts":{"semey":[798.4,171.1],"almaty":[755.7,431.8],"karaganda":[641.3,212.2],"dolinka":[631.7,217.5],"temirtau":[637.4,203.3],"zhidebai":[762.9,230.4]}};
+/* ---------- journey map ---------- */
+const P=MAP.pts;
+const STOPS=[
+  {city:'semey',when:'1916–1950',title:'Семей: бастау',ev:[0,1,2,3,4,5,6]},
+  {city:'almaty',when:'1951',title:'Алматы: диссертация',ev:[7]},
+  {city:'semey',when:'1951',title:'Семей: тұтқындау',ev:[8],dark:true},
+  {city:'karaganda',when:'1951–1955',title:'Қарлаг',ev:[9],dark:true},
+  {city:'semey',when:'1955–2004',title:'Семей: оралу',ev:[10,12,15]},
+  {city:'almaty',when:'1959–2026',title:'Алматы: мұра',ev:[11,13,14,16,17]}
+];
+const svg=$('#mapSvg');const NS='http://www.w3.org/2000/svg';
+function arc(a,b,bow){const [x1,y1]=P[a],[x2,y2]=P[b],mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return `M${x1} ${y1} Q${mx-dy*bow} ${my+dx*bow} ${x2} ${y2}`;}
+let html=`<path class="kz-shadow" d="${MAP.kz}"/><path class="kz" d="${MAP.kz}"/>`;
+for(let i=1;i<STOPS.length;i++){const bow=[.22,-.25,.25,-.22,.18][i-1];html+=`<path class="seg${STOPS[i].dark?' dark':''}" id="seg${i}" pathLength="1" d="${arc(STOPS[i-1].city,STOPS[i].city,bow)}"/>`;}
+[['dolinka','Долинка'],['temirtau','Теміртау']].forEach(([k,n])=>{html+=`<g class="city minor"><circle class="dot" cx="${P[k][0]}" cy="${P[k][1]}" r="5"/><text x="${P[k][0]-14}" y="${P[k][1]+(k==='dolinka'?28:-12)}" text-anchor="end">${n}</text></g>`;});
+Object.entries(QM.places).forEach(([k,p])=>{const [x,y]=P[k];const lx=k==='karaganda'?x-18:x+18,anchor=k==='karaganda'?'end':'start',ly=k==='almaty'?y+8:y-14;
+  html+=`<g class="city" id="c-${k}"><circle class="ring" cx="${x}" cy="${y}" r="8"/><circle class="dot" cx="${x}" cy="${y}" r="9"/><text x="${lx}" y="${ly}" text-anchor="${anchor}">${p.name}</text></g>`;});
+html+=`<circle class="traveler" id="trav" r="10" cx="${P.semey[0]}" cy="${P.semey[1]}"/>`;
+svg.innerHTML=html;
+$('#chaps').innerHTML=STOPS.map((s,i)=>`<div class="chap${s.dark?' dark':''}" data-i="${i}"><div class="when">${s.when}</div><h3>${s.title}</h3>
+  ${s.ev.map(k=>{const e=QM.events[k];return `<div class="ev${e.dark?' dark':''}"><b>${e.yr} · ${esc(e.title)}</b><p>${esc(e.text)}</p><div class="src">${srcRef(e.src)}</div></div>`;}).join('')}</div>`).join('');
+let stage=0,anim=null;
+function moveTraveler(from,to){const trav=$('#trav');cancelAnimationFrame(anim);
+  const forward=to>from;const segs=[];if(forward)for(let i=from+1;i<=to;i++)segs.push([i,1]);else for(let i=from;i>to;i--)segs.push([i,-1]);
+  let si=0,t0=performance.now();
+  const step=t=>{if(si>=segs.length)return;const [k,dir]=segs[si];const path=$('#seg'+k),L=path.getTotalLength();let u=Math.min(1,(t-t0)/(reduceMotion?1:900));
+    const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const pt=path.getPointAtLength((dir>0?e:1-e)*L);trav.setAttribute('cx',pt.x);trav.setAttribute('cy',pt.y);
+    if(u>=1){si++;t0=t;}anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
+function setStage(i){if(i===stage)return;const prev=stage;stage=i;
+  for(let k=1;k<STOPS.length;k++)$('#seg'+k).classList.toggle('on',k<=i);
+  $$('.city').forEach(c=>c.classList.remove('on'));const c=$('#c-'+STOPS[i].city);if(c)c.classList.add('on');
+  $('#mapcap').textContent=STOPS[i].when+' · '+QM.places[STOPS[i].city].name;moveTraveler(prev,i);}
+$('#c-semey').classList.add('on');$('#mapcap').textContent=STOPS[0].when+' · Семей';
+const chaps=$$('.chap');
+function onScrollMap(){const mobile=innerWidth<=820;const line=mobile?innerHeight*.7:innerHeight*.4;let best=0;chaps.forEach((c,i)=>{if(c.getBoundingClientRect().top<line)best=i;});setStage(best);}
+addEventListener('scroll',onScrollMap,{passive:true});
 
 /* ---------- faces map (тұлғалар) ---------- */
 /* Портреттер: face — шеңберге арналған бет, full — үлкен карточкаға арналған толық сурет */
