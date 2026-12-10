@@ -35,7 +35,7 @@
 
   const btn = document.createElement('button');
   btn.className = 'qb-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'ИИ-көмекші');
-  btn.innerHTML = '<i>✦</i><span>Сұрақ қою</span>';
+  btn.innerHTML = '<i>✦</i><span>QAIYM AI</span>';
 
   const panel = document.createElement('div');
   panel.className = 'qb-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Qaiym AI — Қайым туралы ИИ-көмекші');
